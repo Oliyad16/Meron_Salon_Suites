@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@100..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+  
+  --color-editorial-bg: #F9F7F2;
+  --color-editorial-accent: #B88E2F;
+  --color-editorial-ink: #1A1A1A;
+  --color-editorial-ink-light: #555555;
+  --color-editorial-border: #E5E1D8;
+}
+
+@layer base {
+  body {
+    @apply bg-editorial-bg text-editorial-ink font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .btn-editorial {
+    @apply px-8 py-4 text-[12px] font-bold uppercase tracking-[1px] transition-all duration-200 cursor-pointer inline-flex items-center justify-center;
+  }
+  
+  .btn-editorial-primary {
+    @apply bg-editorial-ink text-white hover:bg-editorial-ink/90;
+  }
+  
+  .btn-editorial-secondary {
+    @apply bg-transparent border border-editorial-ink text-editorial-ink hover:bg-editorial-ink hover:text-white;
+  }
+}
+
