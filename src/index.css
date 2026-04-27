@@ -13,6 +13,10 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-editorial-bg text-editorial-ink font-sans antialiased;
   }
@@ -34,5 +38,27 @@
   .btn-editorial-secondary {
     @apply bg-transparent border border-editorial-ink text-editorial-ink hover:bg-editorial-ink hover:text-white;
   }
-}
 
+  .btn-editorial-accent {
+    @apply bg-editorial-accent text-white hover:bg-editorial-accent/90;
+  }
+
+  .btn-editorial:disabled {
+    @apply opacity-50 cursor-not-allowed;
+  }
+
+  /* Loading spinner */
+  .spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    display: inline-block;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+}

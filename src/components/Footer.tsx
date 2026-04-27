@@ -6,14 +6,24 @@ export default function Footer() {
           Favour <span className="text-editorial-accent">Suites</span>
         </span>
         <div className="flex gap-8">
-          {["Instagram", "Facebook", "LinkedIn"].map((social) => (
-            <a key={social} href="#" className="text-[11px] font-bold uppercase tracking-[1px] text-editorial-ink-light hover:text-editorial-accent transition-colors">
-              {social}
+          {[
+            { name: "Instagram", url: "https://instagram.com" },
+            { name: "Facebook", url: "https://facebook.com" },
+            { name: "LinkedIn", url: "https://linkedin.com" },
+          ].map((social) => (
+            <a
+              key={social.name}
+              href={social.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[11px] font-bold uppercase tracking-[1px] text-editorial-ink-light hover:text-editorial-accent transition-colors"
+            >
+              {social.name}
             </a>
           ))}
         </div>
         <span className="text-[11px] text-editorial-ink-light">
-          © 2024 Favour Suites. All rights reserved.
+          © {new Date().getFullYear()} Favour Suites. All rights reserved.
         </span>
       </div>
     </footer>

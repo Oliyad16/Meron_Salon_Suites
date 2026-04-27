@@ -4,6 +4,7 @@ import { Check, ChevronLeft, ChevronRight } from "lucide-react";
 import { useState, FormEvent, MouseEvent } from "react";
 import ConfirmationDialog from "./ui/ConfirmationDialog";
 import Modal from "./ui/Modal";
+import Toast from "./ui/Toast";
 
 const availableSuites: Suite[] = [
   {
@@ -102,6 +103,8 @@ function SuiteCarousel({ images }: { images: string[] }) {
 export default function Leasing() {
   const [showConfirm, setShowConfirm] = useState(false);
   const [selectedSuite, setSelectedSuite] = useState<Suite | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [toast, setToast] = useState({ visible: false, message: "", type: "success" as "success" | "error" });
   const [inquiryData, setInquiryData] = useState({
     name: "",
     email: "",
@@ -112,12 +115,29 @@ export default function Leasing() {
     window.location.hash = "contact";
   };
 
-  const handleInquirySubmit = (e: FormEvent) => {
+  const handleInquirySubmit = async (e: FormEvent) => {
     e.preventDefault();
-    console.log(`Inquiry for ${selectedSuite?.id}:`, inquiryData);
-    alert(`Thank you! Your inquiry for ${selectedSuite?.type} has been sent.`);
-    setSelectedSuite(null);
-    setInquiryData({ name: "", email: "", message: "" });
+    setIsSubmitting(true);
+
+    try {
+      // Build mailto link
+      const subject = encodeURIComponent(`Suite Inquiry: ${selectedSuite?.type} (${selectedSuite?.id})`);
+      const body = encodeURIComponent(
+        `Name: ${inquiryData.name}\nEmail: ${inquiryData.email}\n\nSuite: ${selectedSuite?.type} (${selectedSuite?.id})\n\nMessage:\n${inquiryData.message}`
+      );
+      
+      window.open(`mailto:hello@favoursuites.com?subject=${subject}&body=${body}`, "_self");
+
+      await new Promise(resolve => setTimeout(resolve, 500));
+
+      setToast({ visible: true, message: `Your inquiry for ${selectedSuite?.type} has been prepared. Send the email to complete!`, type: "success" });
+      setSelectedSuite(null);
+      setInquiryData({ name: "", email: "", message: "" });
+    } catch {
+      setToast({ visible: true, message: "Something went wrong. Please try again.", type: "error" });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -294,8 +314,19 @@ export default function Leasing() {
                   placeholder="I'd like to know more about..."
                 />
               </div>
-              <button type="submit" className="w-full btn-editorial bg-editorial-ink text-white py-4">
-                Send Inquiry
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="w-full btn-editorial bg-editorial-ink text-white py-4 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {isSubmitting ? (
+                  <span className="flex items-center justify-center gap-3">
+                    <span className="spinner" />
+                    Sending...
+                  </span>
+                ) : (
+                  "Send Inquiry"
+                )}
               </button>
             </form>
           </div>
@@ -308,6 +339,13 @@ export default function Leasing() {
         onConfirm={handleConfirmTour}
         title="Request a Tour"
         message="Would you like to speak with our leasing manager and schedule a private tour of our available suites?"
+      />
+
+      <Toast
+        isVisible={toast.visible}
+        message={toast.message}
+        type={toast.type}
+        onClose={() => setToast({ ...toast, visible: false })}
       />
     </section>
   );

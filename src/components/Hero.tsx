@@ -3,15 +3,17 @@ import { motion } from "motion/react";
 export default function Hero() {
   return (
     <section className="relative h-screen flex items-center justify-center overflow-hidden">
-      {/* Background Image with Overlay */}
+      {/* Background Video with Overlay */}
       <div className="absolute inset-0 z-0">
-        <img
-          src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&q=80&w=1920"
-          alt="Luxury Salon Interior"
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
           className="w-full h-full object-cover"
-          referrerPolicy="no-referrer"
+          src="/videos/Meronvideo.mp4"
         />
-        <div className="absolute inset-0 bg-luxury-black/40 backdrop-brightness-75" />
+        <div className="absolute inset-0 bg-editorial-ink/40 backdrop-brightness-75" />
       </div>
 
       <div className="relative z-10 text-center px-4 max-w-4xl">
@@ -20,7 +22,7 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          <span className="text-luxury-gold uppercase tracking-[0.3em] text-xs mb-6 block font-medium">
+          <span className="text-editorial-accent uppercase tracking-[0.3em] text-xs mb-6 block font-medium">
             Elevate Your Craft
           </span>
           <h1 className="text-5xl md:text-8xl text-white font-serif mb-8 leading-tight">
@@ -35,13 +37,13 @@ export default function Hero() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
             <a
               href="#directory"
-              className="w-full sm:w-auto px-10 py-5 bg-white text-luxury-black uppercase tracking-widest text-xs font-semibold hover:bg-luxury-gold hover:text-white transition-all duration-300"
+              className="w-full sm:w-auto px-10 py-5 bg-white text-editorial-ink uppercase tracking-widest text-xs font-semibold hover:bg-editorial-accent hover:text-white transition-all duration-300"
             >
               Book a Professional
             </a>
             <a
               href="#leasing"
-              className="w-full sm:w-auto px-10 py-5 bg-transparent border border-white text-white uppercase tracking-widest text-xs font-semibold hover:bg-white hover:text-luxury-black transition-all duration-300"
+              className="w-full sm:w-auto px-10 py-5 bg-transparent border border-white text-white uppercase tracking-widest text-xs font-semibold hover:bg-white hover:text-editorial-ink transition-all duration-300"
             >
               Lease a Suite
             </a>

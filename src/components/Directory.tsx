@@ -1,7 +1,8 @@
 import { motion } from "motion/react";
-import { ExternalLink, Instagram, X } from "lucide-react";
+import { ExternalLink, Instagram } from "lucide-react";
 import { useState } from "react";
 import Modal from "./ui/Modal";
+import Toast from "./ui/Toast";
 
 const stylists = [
   { 
@@ -15,7 +16,7 @@ const stylists = [
       "https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&q=80&w=800",
       "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&q=80&w=800"
     ],
-    image: "https://picsum.photos/seed/stylist1/600/800"
+    image: "https://images.unsplash.com/photo-1595959183082-7b570b7e1e6b?auto=format&fit=crop&q=80&w=600&h=800"
   },
   { 
     id: 2, 
@@ -28,7 +29,7 @@ const stylists = [
       "https://images.unsplash.com/photo-1559599101-f09722fb4948?auto=format&fit=crop&q=80&w=800",
       "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&q=80&w=800"
     ],
-    image: "https://picsum.photos/seed/stylist2/600/800"
+    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=600&h=800"
   },
   { 
     id: 3, 
@@ -41,12 +42,35 @@ const stylists = [
       "https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&q=80&w=800",
       "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&q=80&w=800"
     ],
-    image: "https://picsum.photos/seed/stylist3/600/800"
+    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=600&h=800"
   },
 ];
 
 export default function Directory() {
   const [selectedStylist, setSelectedStylist] = useState<typeof stylists[0] | null>(null);
+  const [toast, setToast] = useState({ visible: false, message: "" });
+
+  const handleBookAppointment = (stylistName: string) => {
+    const contactSection = document.getElementById("contact");
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: "smooth" });
+      // Pre-fill the message field after a short delay for scroll
+      setTimeout(() => {
+        const messageField = document.getElementById("message") as HTMLTextAreaElement | null;
+        if (messageField) {
+          messageField.value = `Hi, I'd like to book an appointment with ${stylistName}. `;
+          messageField.focus();
+          // Trigger React's onChange
+          const nativeInputValueSetter = Object.getOwnPropertyDescriptor(
+            window.HTMLTextAreaElement.prototype, "value"
+          )?.set;
+          nativeInputValueSetter?.call(messageField, `Hi, I'd like to book an appointment with ${stylistName}. `);
+          messageField.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+      }, 800);
+    }
+    setToast({ visible: true, message: `Scrolling to contact — mention ${stylistName} in your message!` });
+  };
 
   return (
     <section id="directory" className="py-24 bg-editorial-bg border-t border-editorial-border">
@@ -118,7 +142,10 @@ export default function Directory() {
                 </div>
               </div>
               
-              <button className="w-full btn-editorial btn-editorial-primary">
+              <button
+                onClick={() => handleBookAppointment(stylist.name)}
+                className="w-full btn-editorial btn-editorial-primary"
+              >
                 Book Appointment
               </button>
             </motion.div>
@@ -163,7 +190,13 @@ export default function Directory() {
                   </div>
                 </div>
 
-                <button className="w-full btn-editorial bg-editorial-accent text-white py-4">
+                <button
+                  onClick={() => {
+                    setSelectedStylist(null);
+                    handleBookAppointment(selectedStylist.name);
+                  }}
+                  className="w-full btn-editorial bg-editorial-accent text-white py-4 hover:bg-editorial-accent/90 transition-colors"
+                >
                   Book with {selectedStylist.name.split(' ')[0]}
                 </button>
               </div>
@@ -187,6 +220,14 @@ export default function Directory() {
           </div>
         )}
       </Modal>
+
+      <Toast
+        isVisible={toast.visible}
+        message={toast.message}
+        type="success"
+        onClose={() => setToast({ ...toast, visible: false })}
+        duration={3000}
+      />
     </section>
   );
 }
